@@ -1,0 +1,47 @@
+{
+  "name": "directus-extension-makepay",
+  "version": "0.1.0",
+  "description": "Directus endpoint extension for MakePay payment links and signed webhooks.",
+  "license": "MIT",
+  "author": "MakePay <info@makepay.io>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/makecryptoio/makepay-directus-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/makecryptoio/makepay-directus-extension/issues"
+  },
+  "homepage": "https://github.com/makecryptoio/makepay-directus-extension#readme",
+  "keywords": [
+    "directus",
+    "directus-extension",
+    "endpoint",
+    "makepay",
+    "payments",
+    "webhooks"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "directus:extension": {
+    "type": "endpoint",
+    "path": "dist/index.js",
+    "source": "src/index.ts",
+    "host": "^10.10.0 || ^11.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test test/*.test.ts",
+    "validate": "node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.18.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
